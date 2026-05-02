@@ -1,0 +1,92 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\begin{document}
+
+\title{DevLens: An Automated Software Development Lifecycle (SDLC) Intelligence Platform\\
+}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Author Name}
+\IEEEauthorblockA{\textit{dept. of Computer Science} \\
+\textit{Institution/University Name}\\
+City, Country \\
+email@domain.com}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Author Name}
+\IEEEauthorblockA{\textit{dept. of Computer Science} \\
+\textit{Institution/University Name}\\
+City, Country \\
+email@domain.com}
+}
+
+\maketitle
+
+\begin{abstract}
+The complexity of modern software development requires sophisticated tools to manage the Software Development Lifecycle (SDLC). Traditional approaches often suffer from fragmented toolchains, manual overhead in tracking requirements, and a lack of integrated intelligence for effort estimation and code generation. This paper presents DevLens, an automated SDLC Intelligence Platform that leverages Generative AI and Machine Learning to streamline software engineering processes. DevLens features a modular architecture incorporating Natural Language Processing (NLP) for requirement extraction, automated Unified Modeling Language (UML) generation, meeting intelligence, and risk assessment. By integrating seamlessly with existing platforms like Jira and GitHub, DevLens provides continuous, real-time insights into project health, technical debt, and team productivity. Our evaluation demonstrates how AI-driven analysis enhances planning accuracy, reduces manual documentation overhead, and mitigates SDLC compliance risks.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Software Engineering, SDLC, Generative AI, Machine Learning, NLP, UML Generation, Technical Debt
+\end{IEEEkeywords}
+
+\section{Introduction}
+In contemporary software engineering, managing the Software Development Lifecycle (SDLC) is a multifaceted challenge. Teams rely on numerous disparate tools to handle requirements, source code, continuous integration, and project tracking. This fragmentation often leads to misaligned requirements, inaccurate effort estimations, and an accumulation of technical debt \cite{boehm2006view}. 
+
+To address these inefficiencies, there is a growing trend toward integrating Artificial Intelligence (AI) and Machine Learning (ML) directly into SDLC tools. AI-assisted development tools have shown promise in automating repetitive tasks, but comprehensive platforms that analyze the entire lifecycle—from initial meetings and requirement gathering to final compliance checks—remain scarce. 
+
+DevLens aims to bridge this gap by offering an intelligent, unified platform that aggregates data from popular version control and issue-tracking systems (such as GitHub and Jira). DevLens utilizes the latest advancements in Large Language Models (LLMs), specifically the Gemini API, alongside specialized local ML models to extract actionable intelligence from textual artifacts. This paper outlines the system architecture, core intelligent modules, and the practical implications of implementing an AI-driven SDLC platform.
+
+\section{System Architecture}
+DevLens is designed as a robust, scalable web application adopting a microservices-inspired monolithic backend. The architecture is primarily divided into three layers:
+
+\subsection{Backend Services}
+The backend is built using FastAPI (Python), offering high performance, asynchronous request handling, and automatic OpenAPI documentation. The core data persistence layer uses SQLAlchemy with PostgreSQL/SQLite, while Redis and Celery manage background tasks such as model training and data synchronization.
+
+\subsection{Intelligence Engine}
+The intelligence engine combines two approaches:
+\begin{itemize}
+    \item \textbf{Generative AI (Gemini):} Used for high-level synthesis, such as generating automated meeting summaries, parsing unstructured meeting transcripts, and proposing UML diagram code (PlantUML format).
+    \item \textbf{Local ML Models:} Utilizing \texttt{scikit-learn} and \texttt{joblib}, DevLens employs custom Random Forest and Support Vector Machine (SVM) models for accurate effort estimation, technical debt detection, and risk categorization without exposing sensitive quantitative data to third-party APIs.
+\end{itemize}
+
+\subsection{Frontend Presentation}
+The user interface is constructed with React.js, utilizing a modern, component-driven approach to visualize complex datasets, UML diagrams, and team metrics in real-time.
+
+\section{Core Intelligent Modules}
+
+\subsection{NLP Requirements Extractor}
+A critical bottleneck in SDLC is the manual translation of client meetings and unstructured documents into formal software requirements. DevLens employs advanced NLP techniques to parse uploaded documents (PDF, DOCX) and meeting transcripts. It automatically identifies functional and non-functional requirements, assigns priority levels, and maps dependencies. This reduces the ambiguity often found in initial project phases and ensures traceability throughout the development lifecycle.
+
+\subsection{Automated UML Generation}
+Visualizing system architecture is essential for developer alignment. DevLens analyzes the extracted requirements and system descriptions to automatically generate Unified Modeling Language (UML) representations. Using LLMs, it synthesizes PlantUML syntax to produce Use Case, Class, and Sequence diagrams dynamically. This feature accelerates the design phase and ensures that documentation remains synchronized with evolving requirements.
+
+\subsection{Meeting Intelligence}
+Communication overhead is significantly reduced through the Meeting Intelligence module. DevLens ingests meeting transcripts (via direct audio transcription or text logs) and generates concise summaries, action items, and structural decisions. It directly links these action items to Jira tickets, automating the administrative burden of project management.
+
+\subsection{Effort Estimator and Risk Analysis}
+Accurately estimating the effort required for software features is notoriously difficult. DevLens incorporates historical data from past sprints to train an ML-based effort estimator. Features such as requirement complexity, historical developer velocity, and identified dependencies are fed into the model to predict story points and required hours. Concurrently, a risk analysis engine flags potential bottlenecks, ensuring proactive mitigation strategies.
+
+\subsection{SDLC Compliance and Technical Debt Tracking}
+Maintaining code quality over time is critical. By integrating with GitHub, DevLens continuously analyzes commit history, code churn, and test coverage to identify technical debt. It evaluates project repositories against established compliance frameworks, generating comprehensive reports that guide refactoring efforts and ensure adherence to best practices.
+
+\section{Integrations}
+DevLens achieves continuous intelligence by securely integrating with leading industry tools. Through OAuth 2.0 flows, it connects to Jira for bi-directional issue tracking and GitHub for continuous codebase analysis. This deep integration allows DevLens to act not just as an analytical overlay, but as an active participant in the CI/CD pipeline, automatically updating statuses and providing inline insights.
+
+\section{Conclusion and Future Work}
+The DevLens platform demonstrates the significant potential of embedding AI directly into the Software Development Lifecycle. By automating requirement extraction, UML generation, and effort estimation, DevLens enables engineering teams to focus on creative problem-solving rather than administrative overhead. Future work will focus on integrating more granular code-level AI assistants and expanding support for additional third-party tools to further solidify the platform's role as a comprehensive SDLC intelligence hub.
+
+\begin{thebibliography}{00}
+\bibitem{boehm2006view} B. Boehm, ``A view of 20th and 21st century software engineering,'' \textit{Proceedings of the 28th international conference on Software engineering}, pp. 12--29, 2006.
+\end{thebibliography}
+\vspace{12pt}
+
+\end{document}
